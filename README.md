@@ -1,4 +1,4 @@
-# PEC: Privacy-Preserving Top-k Graph Query
+# Prediction-Guided Exposure Control for Efficient Semantic Top-k Queries on Encrypted Graphs
 
 A two-server architecture for privacy-preserving top-k graph proximity queries with bilinear pre-filtering. The system enables a client to find the top-k nearest vertices to a source vertex under a given label constraint, without revealing the source vertex identity, query label, or graph distances to any single server.
 
@@ -105,9 +105,7 @@ python runner.py
 
 This executes the full experiment matrix:
 - **Main experiment + k scan**: k={10,20,30}, λ={1,3,5,7,9}, all 3 methods
-- **Ablation on rank r**: r={8,16,64}, PEC only
-- **Ablation on dimension d**: d={32,128}, PEC only
-- **Ablation on LSH threshold τ**: τ={6,8,10,12}, fixed ℓ=12, all 3 methods
+- **Ablation on dimension d**: d={32,64,128}, PEC only
 - **Ablation on LSH tables ℓ**: ℓ={4,8,12,16,20,24}, τ=ceil(ℓ/2), all 3 methods
 
 Each configuration runs 50 queries and outputs averaged results.
@@ -145,7 +143,7 @@ Results are written to `results/`:
 
 ### Recall Metric
 
-PathFQ's top-k results serve as ground truth (recall = 1.0). Other methods' recall = |method result ∩ PathFQ result| / k.
+PathFQ-GES's top-k results serve as ground truth (recall = 1.0). Other methods' recall = |method result ∩ PathFQ result| / k.
 
 ## Security Model
 
